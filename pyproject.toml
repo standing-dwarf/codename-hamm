@@ -1,0 +1,31 @@
+[project]
+name = "codename-hamm"
+version = "0.1.0"
+description = "Small CLI and TUI for markdown notes"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "codename-dolly>=0.1.0",
+    "textual>=8.2.8",
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+hamm = "codename_hamm:main"
+
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.uv.sources]
+codename-dolly = { git = "https://github.com/standing-dwarf/codename-dolly.git" }
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.6",
+    "ty>=1.0.0",
+]
